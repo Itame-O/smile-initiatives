@@ -729,4 +729,282 @@ header {
   width: auto;        /* Keeps the proper image proportions */
   display: block;
 }
+/* ==========================================================================
+   TEMPORARY EVENT POP-UP MODAL (REMOVE ENTIRE BLOCK AFTER 30/11/2026)
+   ========================================================================== */
+.event-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 10000;
+  animation: eventFadeIn 0.25s ease-out;
+}
 
+.event-popup-backdrop.hidden {
+  display: none;
+}
+
+.event-popup-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  color: var(--text-dark);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  position: relative;
+  border-top: 5px solid var(--primary);
+}
+
+.event-popup-header {
+  background: linear-gradient(135deg, #003d99 0%, var(--primary) 100%);
+  color: var(--white);
+  padding: 1.25rem 2.5rem 1.25rem 1.25rem;
+  position: relative;
+}
+
+.event-popup-badge {
+  display: inline-block;
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0.22rem 0.65rem;
+  border-radius: 50px;
+  margin-bottom: 0.5rem;
+}
+
+.event-popup-title {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.event-popup-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.event-popup-body {
+  padding: 1.25rem;
+}
+
+.event-popup-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0.95rem;
+}
+
+.event-popup-meta {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--text-dark);
+  margin-bottom: 1.1rem;
+}
+
+.event-popup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.event-popup-btn-primary {
+  display: inline-block;
+  text-align: center;
+  background-color: var(--primary);
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.event-popup-btn-outline {
+  display: inline-block;
+  text-align: center;
+  background-color: var(--white);
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+@keyframes eventFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* ==========================================================================
+   EVENT FLYERS & PARTNERSHIP REGISTRATION (REMOVE AFTER 30/11/2026)
+   ========================================================================== */
+.event-flyers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.event-flyer-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-flyer-card img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+}
+
+.event-flyer-caption {
+  padding: 1rem;
+}
+
+.event-flyer-caption h3 {
+  color: var(--primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.event-flyer-caption p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.partner-form-card {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border-top: 4px solid var(--primary);
+  padding: 2rem 1.5rem;
+  max-width: 780px;
+  margin: 1.5rem auto 0;
+}
+
+.partner-form-group {
+  margin-bottom: 1.15rem;
+}
+
+.partner-form-group label.field-label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  margin-bottom: 0.4rem;
+}
+
+.partner-form-control,
+.partner-form-select,
+.partner-form-textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  background: var(--white);
+}
+
+.partner-form-textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.partner-options-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.partner-option-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.partner-terms-box {
+  background: var(--bg-light);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  margin: 1.25rem 0;
+}
+
+.partner-terms-box h3 {
+  color: var(--primary);
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.partner-terms-box ol {
+  padding-left: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.partner-terms-box li {
+  margin-bottom: 0.45rem;
+}
+/* Fix Partner Form layout & submit button overflow */
+.partner-form-card,
+.partner-form-card * {
+  max-width: 100%;
+}
+
+.partner-form-card .btn {
+  white-space: normal;
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.partner-terms-box ol {
+  padding-left: 1.15rem;
+}
+
+@media (max-width: 480px) {
+  .partner-form-card {
+    padding: 1.25rem 1rem;
+  }
+}
